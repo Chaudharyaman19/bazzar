@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Syne:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-display: 'Syne', system-ui, sans-serif;
+    --brand: #f95013;
+    --brand-light: #fff4ed;
+    --brand-dark: #c2240a;
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #fafaf9;
+    color: #282824;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  /* ─── Buttons ─────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200 rounded-xl
+           focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none;
+  }
+  .btn-primary {
+    @apply btn bg-brand-500 hover:bg-brand-600 active:bg-brand-700 text-white
+           shadow-glow-sm hover:shadow-glow focus:ring-brand-400
+           hover:-translate-y-0.5 active:translate-y-0 px-5 py-2.5 text-sm;
+  }
+  .btn-secondary {
+    @apply btn bg-surface-0 border border-surface-200 hover:border-surface-300 hover:bg-surface-50
+           text-surface-700 hover:text-surface-900 focus:ring-surface-300
+           shadow-card hover:shadow-card-hover px-5 py-2.5 text-sm;
+  }
+  .btn-outline {
+    @apply btn border-2 border-brand-500 text-brand-600 hover:bg-brand-50 hover:border-brand-600
+           focus:ring-brand-400 px-5 py-2.5 text-sm;
+  }
+  .btn-ghost {
+    @apply btn text-surface-600 hover:text-surface-900 hover:bg-surface-100 px-3 py-2 text-sm;
+  }
+  .btn-danger {
+    @apply btn bg-red-500 hover:bg-red-600 text-white focus:ring-red-400 px-5 py-2.5 text-sm;
+  }
+  .btn-lg {
+    @apply px-7 py-3.5 text-base rounded-2xl;
+  }
+  .btn-sm {
+    @apply px-3.5 py-1.5 text-xs rounded-lg;
+  }
+  .btn-icon {
+    @apply btn p-2.5 rounded-xl;
+  }
+
+  /* ─── Cards ───────────────────────────────────────────── */
+  .card {
+    @apply bg-surface-0 rounded-2xl border border-surface-200/60 shadow-card overflow-hidden;
+  }
+  .card-hover {
+    @apply card transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1 cursor-pointer;
+  }
+  .card-flat {
+    @apply bg-surface-0 rounded-2xl border border-surface-200/60 overflow-hidden;
+  }
+  .card-glass {
+    @apply bg-white/70 backdrop-blur-xl rounded-2xl border border-white/40 shadow-card;
+  }
+
+  /* ─── Inputs ──────────────────────────────────────────── */
+  .input {
+    @apply w-full px-4 py-2.5 bg-surface-50 border border-surface-200 rounded-xl text-sm text-surface-900
+           placeholder:text-surface-400 transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-brand-400/50 focus:border-brand-400 focus:bg-white
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .input-lg {
+    @apply input py-3.5 px-5 text-base rounded-2xl;
+  }
+  .label {
+    @apply block text-xs font-semibold text-surface-600 uppercase tracking-wider mb-1.5;
+  }
+  .input-group {
+    @apply space-y-1.5;
+  }
+
+  /* ─── Badges ──────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .badge-brand  { @apply badge bg-brand-100 text-brand-700; }
+  .badge-green  { @apply badge bg-emerald-100 text-emerald-700; }
+  .badge-red    { @apply badge bg-red-100 text-red-700; }
+  .badge-yellow { @apply badge bg-amber-100 text-amber-700; }
+  .badge-blue   { @apply badge bg-blue-100 text-blue-700; }
+  .badge-purple { @apply badge bg-violet-100 text-violet-700; }
+  .badge-gray   { @apply badge bg-surface-100 text-surface-600; }
+
+  /* ─── Dividers ────────────────────────────────────────── */
+  .divider {
+    @apply border-t border-surface-200;
+  }
+  .divider-brand {
+    @apply border-t-2 border-brand-500;
+  }
+
+  /* ─── Section headings ────────────────────────────────── */
+  .section-title {
+    @apply text-2xl font-display font-bold text-surface-900 tracking-tight;
+  }
+  .section-subtitle {
+    @apply text-sm text-surface-500 mt-1;
+  }
+
+  /* ─── Skeletons ───────────────────────────────────────── */
+  .skeleton {
+    @apply rounded-xl bg-gradient-to-r from-surface-100 via-surface-200 to-surface-100
+           bg-[length:200%_100%] animate-shimmer;
+  }
+
+  /* ─── Tables ──────────────────────────────────────────── */
+  .table-container {
+    @apply overflow-x-auto rounded-2xl border border-surface-200/60 shadow-card;
+  }
+  .table-head {
+    @apply bg-surface-50 border-b border-surface-200;
+  }
+  .table-th {
+    @apply px-5 py-3 text-left text-xs font-bold text-surface-500 uppercase tracking-wider whitespace-nowrap;
+  }
+  .table-td {
+    @apply px-5 py-4 text-sm text-surface-700;
+  }
+  .table-row {
+    @apply border-b border-surface-100 hover:bg-brand-50/30 transition-colors;
+  }
+
+  /* ─── Status chips ────────────────────────────────────── */
+  .status-pending    { @apply badge badge-yellow; }
+  .status-confirmed  { @apply badge badge-blue; }
+  .status-processing { @apply badge badge-purple; }
+  .status-shipped    { @apply badge badge-brand; }
+  .status-delivered  { @apply badge badge-green; }
+  .status-cancelled  { @apply badge badge-red; }
+  .status-refunded   { @apply badge badge-gray; }
+
+  /* ─── Page headers ────────────────────────────────────── */
+  .page-header {
+    @apply flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8;
+  }
+  .page-title {
+    @apply text-2xl md:text-3xl font-display font-bold text-surface-900 tracking-tight;
+  }
+
+  /* ─── Empty states ────────────────────────────────────── */
+  .empty-state {
+    @apply flex flex-col items-center justify-center py-20 text-center;
+  }
+  .empty-icon {
+    @apply w-20 h-20 rounded-full bg-surface-100 flex items-center justify-center text-4xl mb-4;
+  }
+
+  /* ─── Panels ──────────────────────────────────────────── */
+  .panel {
+    @apply card p-6;
+  }
+  .panel-title {
+    @apply text-base font-display font-bold text-surface-900 mb-5;
+  }
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d4d4ce; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #a8a89e; }
+
+/* ─── Selection ─────────────────────────────────────────── */
+::selection { background: #fee2d4; color: #c2240a; }
+
+/* ─── Focus ring ────────────────────────────────────────── */
+:focus-visible { outline: 2px solid #f95013; outline-offset: 2px; }
+
+/* ─── Transitions ───────────────────────────────────────── */
+* { transition-property: none; }
+a, button, [role="button"], input, select, textarea {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Utility ───────────────────────────────────────────── */
+.font-display { font-family: var(--font-display); }
+.text-gradient-brand {
+  background: linear-gradient(135deg, #f95013, #ff7133);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.bg-brand-mesh {
+  background: radial-gradient(ellipse at top left, #fff4ed 0%, transparent 60%),
+              radial-gradient(ellipse at bottom right, #fff4ed 0%, transparent 60%),
+              #fafaf9;
+}
+.line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
